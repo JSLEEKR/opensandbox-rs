@@ -1,0 +1,40 @@
+[package]
+name = "opensandbox"
+version = "1.0.0"
+edition = "2021"
+authors = ["JSLEEKR"]
+description = "Rust reimplementation of Alibaba OpenSandbox — secure, fast sandbox runtime for AI agents"
+license = "MIT"
+repository = "https://github.com/JSLEEKR/opensandbox-rs"
+keywords = ["sandbox", "ai", "isolation", "code-execution", "container"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+axum = { version = "0.7", features = ["multipart", "tokio"] }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+toml = "0.8"
+tempfile = "3"
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "2"
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["cors", "trace"] }
+bytes = "1"
+futures = "0.3"
+async-trait = "0.1"
+dashmap = "6"
+glob = "0.3"
+which = "7"
+tokio-stream = "0.1"
+
+[dev-dependencies]
+reqwest = { version = "0.12", features = ["json", "multipart", "stream"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
